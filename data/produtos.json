@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "nome": "Perfume Arabe Sabah Al Ward Valentine 100ml Original",
+    "preco": 221.26,
+    "link": "https://br.shp.ee/y68n9g1c?fromSource=copy_link&smtt=0.0.9",
+    "imagem": "assets/imagens/perfume.jpeg",
+    "para": [
+      "esposa",
+      "mae"
+    ],
+    "gostos": [
+      "beleza"
+    ],
+    "ocasioes": [
+      "natal",
+      "aniversario",
+      "namorados",
+      "maes"
+    ]
+  }
+]
