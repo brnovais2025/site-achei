@@ -17,5 +17,60 @@
       "namorados",
       "maes"
     ]
+  },
+  {
+    "nome": "Escova Multiuso Para Limpeza De Panelas Com Alça E Cabeça Giratória-Ferramenta De Doméstica De Cozinha",
+    "preco": 15.99,
+    "link": "https://br.shp.ee/uhqfcs8k?fromSource=copy_link&smtt=0.0.9",
+    "imagem": "assets/imagens/escova.jpeg",
+    "para": [
+      "esposa",
+      "mae",
+      "amigo"
+    ],
+    "gostos": [
+      "cozinha"
+    ],
+    "ocasioes": [
+      "aniversario",
+      "maes"
+    ]
+  },
+  {
+    "nome": "1/3 Escova De Limpeza De Cozinha Com Dispensador De Sabão Lavadora De Louça Ferramentas NS-3717",
+    "preco": 9.0,
+    "link": "https://br.shp.ee/cfjpa63m?fromSource=copy_link&smtt=0.0.9",
+    "imagem": "assets/imagens/escova_pratos.jpeg",
+    "para": [
+      "esposa",
+      "mae",
+      "amigo"
+    ],
+    "gostos": [
+      "cozinha"
+    ],
+    "ocasioes": [
+      "aniversario",
+      "maes"
+    ]
+  },
+  {
+    "nome": "Rodo Mini Mop Rodinho Limpa e Seca Pia Mesa Esfregão Limpeza Absorve E Espreme",
+    "preco": 15.99,
+    "link": "https://br.shp.ee/0jdf6ohy?fromSource=copy_link&smtt=0.0.9",
+    "imagem": "assets/imagens/rodinho.jpeg",
+    "para": [
+      "esposa",
+      "mae",
+      "amigo"
+    ],
+    "gostos": [
+      "cozinha",
+      "casa"
+    ],
+    "ocasioes": [
+      "aniversario",
+      "maes"
+    ]
   }
 ]
