@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu Achei</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --fundo: #F7F3EA;
+      --texto: #2F3A2E;
+      --acao: #A84B2A;
+      --destaque: #B7C9A8
+    }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, sans-serif
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 16px 20px
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900
+    }
+
+    nav {
+      display: flex;
+      gap: 8px
+    }
+
+    button {
+      font: 600 16px system-ui, sans-serif;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: none;
+      color: var(--texto);
+      cursor: pointer
+    }
+
+    button:hover {
+      background: var(--destaque)
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--acao);
+      outline-offset: 2px
+    }
+
+    nav button.ativo {
+      background: var(--texto);
+      color: #fff
+    }
+
+    #abrir {
+      display: none;
+      border-color: var(--texto)
+    }
+
+    main {
+      padding: 20px
+    }
+
+    @media (max-width:600px) {
+      #abrir {
+        display: block;
+        position: relative;
+        z-index: 2
+      }
+
+      .space {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: rgba(47, 58, 46, .3);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px)
+      }
+
+      .space.aberto {
+        display: block
+      }
+
+      nav {
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
+        padding: 12px;
+        border-radius: 24px;
+        background: var(--fundo)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <span class="logo">Achei</span>
+    <button id="abrir" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    <div class="space">
+      <nav id="menu">
+        <button class="ativo" data-pagina="Ideias">Ideias</button>
+        <button data-pagina="Datas especiais">Datas especiais</button>
+        <button data-pagina="Favoritos">Favoritos</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1 id="titulo">Ideias</h1>
+  </main>
+
+  <script>
+    const space = document.querySelector('.space');
+    const menu = document.getElementById('menu');
+    const abrir = document.getElementById('abrir');
+    const titulo = document.getElementById('titulo');
+
+    // Abre ou fecha o menu e o fundo desfocado
+    function alternarMenu(aberto) {
+      space.classList.toggle('aberto', aberto);
+      abrir.setAttribute('aria-expanded', aberto);
+      abrir.textContent = aberto ? '✕ Fechar' : '☰ Menu';
+    }
+
+    abrir.addEventListener('click', () => alternarMenu(!space.classList.contains('aberto')));
+
+    // Clique no botão escolhe; clique no fundo só fecha
+    space.addEventListener('click', (e) => {
+      const botao = e.target.closest('button');
+      if (botao) {
+        menu.querySelectorAll('button').forEach(b => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
+        titulo.textContent = botao.dataset.pagina;
+      }
+      if (botao || e.target === space) alternarMenu(false);
+    });
+
+    // Tecla Esc também fecha
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') alternarMenu(false);
+    });
+  </script>
+</body>
+
+</html>

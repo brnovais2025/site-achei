@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Achei!!</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="assets/imagens/Logo.png" alt="Achei">
+        </div>
+
+        <button id="abrir" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+
+        <div class="space">
+            <nav id="menu">
+                <img class="menu-img" src="assets/imagens/menu-presente.svg" alt="">
+
+                <button class="ativo" data-pagina="ideias">Ideias</button>
+                <button data-pagina="datas">Datas especiais</button>
+                <button data-pagina="favoritos">Favoritos</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>O presente perfeito começa com quem você ama</h1>
+            <p>Responda 3 perguntas rápidas e receba ideias com a cara da pessoa.</p>
+            <div class="btn">
+                <button id="comecar">Encontrar presente ⟶</button>
+            </div>
+        </section>
+
+        <section class="quiz" id="quiz" hidden aria-live="polite"></section>
+
+        <section class="response_present" id="resultados">
+            <h2 class="indicador" id="titulo">Ideias</h2>
+            <div class="filtros" id="filtros" hidden></div>
+            <p id="aviso" hidden></p>
+            <div class="cards" id="cards"></div>
+        </section>
+    </main>
+
+    <footer>Os links são de afiliado: podemos receber comissão. Preços podem mudar na Shopee.
+        <br><button id="preferencias">Preferências de cookies</button></footer>
+
+    <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+        <p>Usamos cookies do Google Analytics para contar visitas e cliques. Eles só são ativados se você aceitar.
+            Seus favoritos e sua escolha ficam salvos neste navegador.</p>
+        <button id="aceitar">Aceitar</button>
+        <button id="recusar">Recusar</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
