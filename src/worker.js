@@ -54,9 +54,9 @@ async function api(req, env, url) {
   if (rota === '/api/login' && metodo === 'POST') {
     if (!env.ADMIN_USER || !env.ADMIN_HASH) return json({ erro: 'Configure os segredos do administrador' }, 500);
     const ip = req.headers.get('CF-Connecting-IP') || '?';
-    await env.DB.prepare('DELETE FROM tentativas WHERE quando < ?').bind(agora - 900000).run();
+    await env.DB.prepare('DELETE FROM tentativas WHERE quando < ?').bind(agora - 10000).run();
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM tentativas WHERE ip = ?').bind(ip).first('n');
-    if (n >= 5) return json({ erro: 'Muitas tentativas. Aguarde 15 minutos.' }, 429);
+    if (n >= 5) return json({ erro: 'Muitas tentativas. Aguarde 10 segundos.' }, 429);
     await env.DB.prepare('INSERT INTO tentativas VALUES (?, ?)').bind(ip, agora).run();
     const { usuario = '', senha = '' } = await req.json();
     const [sal, hash] = env.ADMIN_HASH.trim().split(':');

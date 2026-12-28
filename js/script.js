@@ -124,10 +124,11 @@ function atualizar() {
         mostrar(produtos.filter(p => p.ocasioes.includes(data)), 'Ainda não há presentes para essa data.');
     } else if (respostas.maximo) {
         titulo.textContent = 'Ideias para você presentear';
-        const lista = produtos
-            .filter(p => p.para.includes(respostas.para) && p.preco <= respostas.maximo)
-            .sort((a, b) => b.gostos.includes(respostas.gosto) - a.gostos.includes(respostas.gosto));
-        mostrar(lista.slice(0, 6), 'Nada nesse valor ainda. Tente um orçamento maior.');
+        const lista = produtos.filter(p =>
+            p.para.includes(respostas.para) &&
+            p.gostos.includes(respostas.gosto) &&
+            p.preco <= respostas.maximo);
+        mostrar(lista.slice(0, 6), 'Ainda não temos esse presente. Tente outro gosto ou um orçamento maior.');
     } else {
         titulo.textContent = 'Ideias';
         mostrar(produtos.slice(-6).reverse(), 'Nenhum produto cadastrado.');
