@@ -1,6 +1,12 @@
 .git
+.gitignore
 .wrangler
 node_modules
 wrangler.jsonc
 .assetsignore
+.dev.vars
 cadastrar.py
+src
+ferramentas
+*.md
+menu-achei*

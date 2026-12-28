@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Painel Achei</title>
+<style>:root{color-scheme:light}body{font-family:system-ui;background:#f7f3ea;color:#2f3a2e;max-width:760px;margin:auto;padding:16px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #2f3a2e;border-radius:10px;background:#fff;color:inherit;box-sizing:border-box}label{display:block;margin:8px 0}label>input:not([type=checkbox]),label>textarea,label>select{display:block;width:100%}fieldset{border-radius:10px;margin:8px 0}fieldset label{display:inline-block;margin-right:10px}button{cursor:pointer}.p{background:#a84b2a;color:#fff}li{background:#fff;padding:10px;border-radius:10px;margin:8px 0;list-style:none}ul{padding:0}[hidden]{display:none}</style></head><body>
+<h1>Painel Achei</h1><p id="msg" role="status"></p>
+<form id="login"><label>Usuário<input name="usuario" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="p">Entrar</button></form>
+<div id="painel" hidden><button id="sair">Sair</button>
+<form id="f"><h2 id="th">Novo produto</h2>
+<label>Nome<input name="nome" required maxlength="120"></label>
+<label>Descrição<textarea name="descricao" maxlength="500"></textarea></label>
+<label>Enviar foto<input type="file" id="foto" accept="image/*"></label>
+<label>Ou endereço da imagem<input name="imagem"></label>
+<label>Preço atual (define a faixa de orçamento)<input name="preco" type="number" step="0.01" min="0.01" required></label>
+<label>Preço anterior (opcional)<input name="precoAnterior" type="number" step="0.01" min="0"></label>
+<label>Link de afiliado da Shopee<input name="link" type="url" required></label>
+<label>Categoria<select name="categoria"></select></label>
+<label>Público<select name="publico"><option>unissex</option><option>feminino</option><option>masculino</option></select></label>
+<fieldset><legend>Para quem</legend><span id="para"></span></fieldset>
+<fieldset><legend>Ocasiões</legend><span id="ocasioes"></span></fieldset>
+<label>Tags (separadas por vírgula)<input name="tags"></label>
+<label>Status<select name="status"><option>ativo</option><option>inativo</option><option>arquivado</option></select></label>
+<label><input type="checkbox" name="destaque"> Produto em destaque</label>
+<button class="p">Salvar</button> <button type="button" id="limpar">Limpar / novo</button></form>
+<h2>Produtos</h2><input id="busca" placeholder="Pesquisar nome ou tag" aria-label="Pesquisar"> <select id="fc" aria-label="Categoria"></select> <select id="fs" aria-label="Status"><option value="">Todos</option><option>ativo</option><option>inativo</option><option>arquivado</option></select><ul id="lista"></ul></div>
+<script src="js/admin.js"></script></body></html>
